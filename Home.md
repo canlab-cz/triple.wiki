@@ -22,16 +22,21 @@ Adapter [USB2CAN Triple](http://www.rs.canlab.cz/?q=cs/node/123) contains 3x CAN
 Software for windows is in it's third version, same for HW. Older version has been tested in real conditions and proved to be reliable, but there is always place for improvement.
 
 Older versions :
-
-USB2CAN
+[PP2CAN HW](http://www.rs.canlab.cz/?q=cs/pp2can_hardware) (parallel port)
+[USB2CAN](http://www.rs.canlab.cz/?q=cs/usb2can_interface)
 
 ## Linux
 Linux driver is still in development, so please be patient :).
 * CAN FD not supported yet
 * only one CAN port can send data.
-This repo contains driver, userspace deamon. To make it workt at runtime or at boot examine provided scripts and wiki manual. 
+
+This repo contains driver, userspace deamon. To make it work at runtime or at boot examine provided scripts and wiki manual. 
 
 ## Windows
 Windows PP2CAN software provides full functionality included CAN FD (port 3) and tools for communication analysis, data generation, system tools ...
 * [latest release](http://www.canlab.cz/pages/download/PP2CAN_setup_3006.zip)
 * [other releases](http://www.rs.canlab.cz/?q=cs/node/51)(CAN FD compatible >= 3.000)
+
+PP2CAN software manual 
+* [czech](http://rs.canlab.cz/sites/default/files/SW%20PP2CAN.pdf)
+* [english](http://rs.canlab.cz/sites/default/files/SW%20PP2CAN%20EN.pdf)
