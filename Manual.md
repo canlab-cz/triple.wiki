@@ -5,6 +5,9 @@ With Linux what you have to do is
 2. Compile using `make`
 
 This driver uses CDC-ACM driver for communication with our device, so please make sure that correct driver has been loaded...
+
+
+`dmesg`
 ![](https://github.com/canlab-cz/triple/blob/master/doc/img/dmesg_cdc.jpg)
 
 # Script description
