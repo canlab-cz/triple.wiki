@@ -19,7 +19,7 @@ Adapter [USB2CAN Triple](http://www.rs.canlab.cz/?q=cs/node/123) contains 3x CAN
 
 ![Pinout](http://www.rs.canlab.cz/sites/default/files/USB2CANTRIPLEPINOUT.png)
 # SW support
-Software for windows is in it's third version, same for HW. Older version has been tested in real conditions and proved to be reliable, but there is always place for improvement.
+Software for windows is in third version, same for HW. Older version has been tested in real conditions and proved to be reliable, but there is always place for improvement.
 
 Older versions :
 * [PP2CAN HW](http://www.rs.canlab.cz/?q=cs/pp2can_hardware) (parallel port)
@@ -38,7 +38,6 @@ Our recommendation for simulation and analysis tools:
 * [cangaroo](https://github.com/HubertD/cangaroo) (gui-qt)
 
 ## Windows
-
 Windows PP2CAN software provides full functionality included CAN FD (port 3) and tools for communication analysis, data generation, system tools ...
 * [latest release](http://www.canlab.cz/pages/download/PP2CAN_setup_3006.zip)
 * [other releases](http://www.rs.canlab.cz/?q=cs/node/51)(CAN FD compatible >= 3.000)
