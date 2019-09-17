@@ -26,6 +26,8 @@ Older versions :
 * [USB2CAN](http://www.rs.canlab.cz/?q=cs/usb2can_interface)
 
 ## Linux
+![schema](https://github.com/canlab-cz/triple/blob/master/doc/img/driver.jpg)
+
 Linux driver is still in development, so please be patient :).
 * CAN FD not supported yet
 * only one CAN port can send data.
