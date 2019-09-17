@@ -31,7 +31,11 @@ Linux driver is still in development, so please be patient :).
 * only one CAN port can send data.
 
 This repo contains driver, userspace deamon. To make it work at runtime or at boot examine provided scripts and wiki manual.
- 
+
+Our recommendation for simulation and analysis tools: 
+* [can-utils](https://github.com/linux-can/can-utils) (tui)
+* [CANdevStudio](https://github.com/GENIVI/CANdevStudio) (gui-qt5)
+* [cangaroo](https://github.com/HubertD/cangaroo) (gui-qt)
 
 ## Windows
 
