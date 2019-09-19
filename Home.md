@@ -47,3 +47,8 @@ Windows PP2CAN software provides full functionality included CAN FD (port 3) and
 PP2CAN software manual 
 * [czech](http://rs.canlab.cz/sites/default/files/SW%20PP2CAN.pdf)
 * [english](http://rs.canlab.cz/sites/default/files/SW%20PP2CAN%20EN.pdf)
+
+## Additional Information:
+
+*   [SocketCAN Documentation (Linux Kernel)](https://www.kernel.org/doc/Documentation/networking/can.txt)
+*   [Elinux.org CAN Bus Page](http://elinux.org/CAN_Bus)
