@@ -44,4 +44,15 @@ Examples:
 # 3rd-side software
 
 # Technical specification
+USB2CAN TRIPLE adapter is a CAN-USB converter, which contains 3x CAN interface.
+One of these ports (port 3) is compatible with a new version of CAN named CAN FD. The other two ports (ports 1 and 2) are of the high speed type (ISO 11898-2:2016). Supported speed of the frame’s data portion is up to 8Mb. Both ISO and nonISO modes are supported.
+
+This converter is equipped with a DIP switch to ease the activation/deactivation of the 120 ohms terminating resistance. 
+
+Interface use pluggable terminal block with a span of 3.5mm. Included with the order is also a set of screwable terminal blocks. Terminal blcoks with push-in mechanism can be also used. In the picture below both types of terminal blocks are plugged in.
+
 [Terminal block example](https://cz.farnell.com/imo-precision-controls/20-1550m-8-e/tb-pluggable-8pos-28-16awg/dp/2575220)
+
+Apart from the three CAN buses, the converter also contains a digital input separated by an optocoupler with a trigger/marker function. Activation / deactivation of this input is saved to data log in PP2CAN SW, alternatively it can be processed using X2CAN API. The firmware allows to activate timestamp function (timestamp of received messages) with resolution of 1 microsecond.
+
+![Pinout](https://github.com/canlab-cz/triple/blob/master/doc/img/pinout_leds.jpeg)
