@@ -4,7 +4,7 @@ Adapter [USB2CAN Triple](http://www.rs.canlab.cz/?q=cs/node/123) contains 3x CAN
 
 ![Pinout](https://github.com/canlab-cz/triple/blob/master/doc/img/pinout_leds.jpeg)
 # SW support
-Software for windows is in third version, same for HW. Older version has been tested in real conditions and proved to be reliable, but there is always place for improvement.
+Software for windows is in third version, same for HW. Older version has been tested in real conditions and proved to be reliable.
 
 Older versions :
 * [PP2CAN HW](http://www.rs.canlab.cz/?q=cs/pp2can_hardware) (parallel port)
