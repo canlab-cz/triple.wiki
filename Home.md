@@ -2,7 +2,6 @@
 Adapter [USB2CAN Triple](http://www.rs.canlab.cz/?q=cs/node/123) contains 3x CAN interfaces from wich one (port 3) is CAN FD compatible. Ports 1 and 2 are high speed (ISO 11898-2:2016). 
 ![USB2CAN](https://rs.canlab.cz/sites/default/files/usb2can_triple_canlab.jpg)
 
-![Pinout](https://github.com/canlab-cz/triple/blob/master/doc/img/pinout_leds.jpeg)
 # SW support
 Software for windows is in third version, same for HW. Older version has been tested in real conditions and proved to be reliable.
 
