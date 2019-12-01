@@ -4,7 +4,7 @@ Until now we provided only Windows support for our adapters, but few people ever
 //TODO
 Our new adapter also supports CAN FD protocol on port 3, but there is not much existing tools to work with CAN FD messages. This feature can be tested with custom apps or example provided within this repo. 
 
-This driver doesn't support all features of out adapter, because of restriction of network interface like approach in Linux operating system. This means that some counters and feature like "Trigger/Marker" cannot be used. HW counters report from adapter is ignored in kernel, which has his own counters and so on with other diagnostic features. These features can be used in custom app, but not in context of SocketCAN driver.
+This driver doesn't support all features of our adapter, it's still work in progress. This means that some counters and feature like "Trigger/Marker" cannot be used. HW counters report from adapter is ignored in kernel, which has his own counters and so on with other diagnostic features. These features can be used in custom app, but not in context of SocketCAN driver.
 
 # Getting started
 Using Windows is quite easy, just download PP2CAN software  from our [website](https://rs.canlab.cz/?q=en/node/72) and run it...
