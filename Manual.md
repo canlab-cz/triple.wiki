@@ -1,10 +1,10 @@
 # Introduction
 Until now we provided only Windows support for our adapters, but few people every year asks for Linux support. So we implemented SocketCAN driver under Linux for the newest adapter USB2CAN Triple. With this driver you can bring up tree available CAN ports as individual network interfaces and treat them as network interfaces as well. This makes it easy to use, on user level with currently available software with SocketCAN support(see 3rd-side software),as well as on developemnt level using socket API... (see Development)
 
-//TODO
-Our new adapter also supports CAN FD protocol on port 3, but there is not much existing tools to work with CAN FD messages. This feature can be tested with custom apps or example provided within this repo. 
 
-This driver doesn't support all features of our adapter, it's still work in progress. This means that some counters and feature like "Trigger/Marker" cannot be used. HW counters report from adapter is ignored in kernel, which has his own counters and so on with other diagnostic features.
+Our new adapter also supports CAN FD protocol on port 3, but there is not much existing tools to work with CAN FD messages. This feature can be tested with can-utils like cansend, candump or cangen.
+
+This driver doesn't support all features of our adapter, it's still work in progress. This means that some counters and feature like "Trigger/Marker" cannot be used, yet. HW counters report from adapter is ignored in kernel, which has his own counters and so on with other diagnostic features an so on...
 
 # Getting started
 Using Windows is quite easy, just download PP2CAN software  from our [website](https://rs.canlab.cz/?q=en/node/72) and run it...
@@ -40,6 +40,24 @@ For windows you can buy X2CAN API for development, in case of interest write to 
 In Linux SocketCAN allows you to use traditional sockets to communicate over CAN bus. So it's same task as for example writing client/server for TCP/UDP communication.
 
 Examples:
+You can examine existing can-utils tools, but to simply recieve messages what you have to do is : 
+1. open socket
+`if ((s = socket(PF_CAN, SOCK_RAW, CAN_RAW)) < 0) 
+{
+    perror("socket");
+    return 1;
+}`
+
+2. bind socket
+`if (bind(s, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+	perror("bind");
+	return 1;
+}`
+3. simply call write to send message. 
+`if (write(s, &frame, required_mtu) != required_mtu) {
+	perror("write");
+	return 1;
+}`
 //TODO 
 
 # 3rd-side software
