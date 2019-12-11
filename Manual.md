@@ -63,7 +63,7 @@ You can examine existing can-utils tools, but to simply recieve messages what yo
 # 3rd-side software
 //TODO 
 
-![CAN FD example](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/can_utils_fd.jpeg)
+![CAN FD example](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/can_utils_fd.jpg)
 
 ![CANDevStudio](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/candevstudio.jpeg)
 # Technical specification
