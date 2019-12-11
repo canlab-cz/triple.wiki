@@ -63,6 +63,9 @@ You can examine existing can-utils tools, but to simply recieve messages what yo
 # 3rd-side software
 //TODO 
 
+![CAN FD example](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/can_utils_fd.jpeg)
+
+![CANDevStudio](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/candevstudio.jpeg)
 # Technical specification
 USB2CAN TRIPLE adapter is a CAN-USB converter, which contains 3x CAN interface.
 One of these ports (port 3) is compatible with a new version of CAN named CAN FD. The other two ports (ports 1 and 2) are of the high speed type (ISO 11898-2:2016). Supported speed of the frame’s data portion is up to 8Mb. Both ISO and nonISO modes are supported.
@@ -75,4 +78,4 @@ Interface use pluggable terminal block with a span of 3.5mm. Included with the o
 
 Apart from the three CAN buses, the converter also contains a digital input separated by an optocoupler with a trigger/marker function. Activation / deactivation of this input is saved to data log in PP2CAN SW, alternatively it can be processed using X2CAN API. The firmware allows to activate timestamp function (timestamp of received messages) with resolution of 1 microsecond.
 
-![Pinout](https://github.com/canlab-cz/triple/blob/master/doc/img/pinout_leds.jpeg)
+![Pinout](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/pinout_leds.jpeg)
