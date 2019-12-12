@@ -19,6 +19,24 @@ This driver uses CDC-ACM driver for communication with our device, so please mak
 # Usage
 If you compiled provided source code and connected adapter to PC, you can start receive and transmit messages to CAN bus using either console applications like cansend, cansniff, candump, etc., or GUI-based apps like CANDevStudio, Wireshark (RX only), Cangaroo...
 
+Basic way to setup an interface using triple adapter is to set parameters of channels like bittiming, listen-only , ISO/nonISO mode, etc...
+So to setup adapter you need to run userspace deamon that will setup network interfaces and will bind them to our device. First load compiled module to system
+```
+sudo insmod usb2cansocketcan.ko
+sudo cp usb2cansocketcan.ko /lib/modules/$(uname -r)/kernel/drivers/net/can
+sudo depmod -a
+sudo modprobe usb2cansocketcan``
+```
+Now you can use `tripled` utility to set up parameters of CAN bus, use -h param to see possible settings of communication channel.
+
+`sudo ./tripled_64 ttyACM0 -s<CAN 2.0x>:<CAN 2.0x speed>:<CANFD speed> -ncan0:can1:canfd2`
+
+This take a few seconds and status LED diodes will blink when commands for setting speed on each port is executed, after this step adapter is ready to use. Last step is to bring up network interfaces from linux side.
+```
+sudo sudo ip link set can0 up qlen 1000
+sudo sudo ip link set can1 up qlen 1000
+sudo sudo ip link set canfd2 up qlen 1000
+```
 ## Script description
 For easier setup at boot or at runtime you can use prepared scripts.
 
@@ -40,25 +58,26 @@ For windows you can buy X2CAN API for development, in case of interest write to 
 In Linux SocketCAN allows you to use traditional sockets to communicate over CAN bus. So it's same task as for example writing client/server for TCP/UDP communication.
 
 Examples:
-You can examine existing can-utils tools, but to simply recieve messages what you have to do is : 
-1. open socket
-`if ((s = socket(PF_CAN, SOCK_RAW, CAN_RAW)) < 0) 
+You can examine existing can-utils tools, but to simply recieve/send messages what you have to do is : 
+```
+//open socket
+if ((s = socket(PF_CAN, SOCK_RAW, CAN_RAW)) < 0) 
 {
     perror("socket");
     return 1;
-}`
-
-2. bind socket
-`if (bind(s, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+}
+//bind socket
+if (bind(s, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
 	perror("bind");
 	return 1;
-}`
-3. simply call write to send message. 
-`if (write(s, &frame, required_mtu) != required_mtu) {
+}
+
+//simply call write to send message, similar for read instruction. 
+if (write(s, &frame, required_mtu) != required_mtu) {
 	perror("write");
 	return 1;
-}`
-//TODO 
+}
+```
 
 # 3rd-side software
 //TODO 
