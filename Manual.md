@@ -1,5 +1,5 @@
 # Introduction
-Until now we provided only Windows support for our adapters, but few people every year asks for Linux support. So we implemented SocketCAN driver under Linux for the newest adapter USB2CAN Triple. With this driver you can bring up tree available CAN ports as individual network interfaces and treat them as network interfaces as well. This makes it easy to use, on user level with currently available software with SocketCAN support(see 3rd-side software),as well as on developemnt level using socket API... (see Development)
+Implementation of SocketCAN driver under Linux for the newest adapter USB2CAN Triple. With this driver you can bring up tree available CAN ports as individual network interfaces and treat them as network interfaces as well. This makes it easy to use, on user level with currently available software with SocketCAN support(see 3rd-side software),as well as on developemnt level using socket API... (see Development). Whole project is still under devolopment, so please be patient.
 
 
 Our new adapter also supports CAN FD protocol on port 3, but there is not much existing tools to work with CAN FD messages. This feature can be tested with can-utils like cansend, candump or cangen.
@@ -35,7 +35,7 @@ This take a few seconds and status LED diodes will blink when commands for setti
 ```
 sudo sudo ip link set can0 up qlen 1000
 sudo sudo ip link set can1 up qlen 1000
-sudo sudo ip link set canfd2 up qlen 1000
+sudo sudo ip link set canfd2 up qlen 1000 ?? /parametr qlen --> test
 ```
 ## Script description
 For easier setup at boot or at runtime you can use prepared scripts.
@@ -72,7 +72,7 @@ if (bind(s, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
 	return 1;
 }
 
-//simply call write to send message, similar for read instruction. 
+//call write to send message, similar for read instruction. 
 if (write(s, &frame, required_mtu) != required_mtu) {
 	perror("write");
 	return 1;
@@ -80,18 +80,19 @@ if (write(s, &frame, required_mtu) != required_mtu) {
 ```
 
 # 3rd-side software
-//TODO 
+For testing, I've used tui and gui mostly open-source apps, some of than can be seen in screenshots for development. More details will be provided in form of better startup/shutdown scripts, also automatic startup scripts and examples for mentioned software... 
 
 ![CAN FD example](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/can_utils_fd.jpg)
 
 ![CANDevStudio](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/candevstudio.jpeg)
+
 # Technical specification
 USB2CAN TRIPLE adapter is a CAN-USB converter, which contains 3x CAN interface.
 One of these ports (port 3) is compatible with a new version of CAN named CAN FD. The other two ports (ports 1 and 2) are of the high speed type (ISO 11898-2:2016). Supported speed of the frame’s data portion is up to 8Mb. Both ISO and nonISO modes are supported.
 
 This converter is equipped with a DIP switch to ease the activation/deactivation of the 120 ohms terminating resistance. 
 
-Interface use pluggable terminal block with a span of 3.5mm. Included with the order is also a set of screwable terminal blocks. Terminal blcoks with push-in mechanism can be also used. In the picture below both types of terminal blocks are plugged in.
+Interface use plug-able terminal block with a span of 3.5mm. Included with the order is also a set of screwable terminal blocks. Terminal blcoks with push-in mechanism can be also used. In the picture below both types of terminal blocks are plugged in.
 
 [Terminal block example](https://cz.farnell.com/imo-precision-controls/20-1550m-8-e/tb-pluggable-8pos-28-16awg/dp/2575220)
 
