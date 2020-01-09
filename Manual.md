@@ -80,7 +80,7 @@ if (write(s, &frame, required_mtu) != required_mtu) {
 ```
 
 # 3rd-side software
-For testing, I've used tui and gui mostly open-source apps, some of than can be seen in screenshots for development. More details will be provided in form of better startup/shutdown scripts, also automatic startup scripts and examples for mentioned software... 
+For testing, I've used tui and gui mostly open-source apps, few examples in screenshots from development. More details will be provided in form of better startup/shutdown scripts, also automatic startup scripts and examples for mentioned software... 
 
 ![CAN FD example](https://github.com/canlab-cz/triple/blob/can_fd/doc/img/can_utils_fd.jpg)
 
