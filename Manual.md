@@ -1,10 +1,10 @@
 # Introduction
-Implementation of SocketCAN driver under Linux for the newest adapter USB2CAN Triple. With this driver you can bring up tree available CAN ports as individual network interfaces and treat them as network interfaces as well. This makes it easy to use, on user level with currently available software with SocketCAN support(see 3rd-side software),as well as on developemnt level using socket API... (see Development). Whole project is still under devolopment, so please be patient.
+Implementation of SocketCAN driver under Linux for the newest adapter USB2CAN Triple. With this driver you can bring up three available CAN ports as individual network interfaces and treat them as network interfaces as well. This makes it easy to use, on user level with currently available software with SocketCAN support(see 3rd-side software),as well as on developemnt level using socket API... (see Development). Whole project is still under devolopment, so please be patient.
 
 
 Our new adapter also supports CAN FD protocol on port 3, but there is not much existing tools to work with CAN FD messages. This feature can be tested with can-utils like cansend, candump or cangen.
 
-This driver doesn't support all features of our adapter, it's still work in progress. This means that some counters and feature like "Trigger/Marker" cannot be used, yet. HW counters report from adapter is ignored in kernel, which has his own counters and so on with other diagnostic features an so on...
+This driver doesn't support all features of our adapter, it's still work in progress. This means that some counters and feature like "Trigger/Marker" cannot be used, yet. HW counters report from adapter is ignored in kernel, which has his own counters.
 
 # Getting started
 Using Windows is quite easy, just download PP2CAN software  from our [website](https://rs.canlab.cz/?q=en/node/72) and run it...
